@@ -27,6 +27,6 @@ pnpm-debug.log*
 *.sw?
 
 # Sous-projets de développement redondants (sauvegardes locales non requises pour la production)
-Bassstirace-final/
-Bassstifight-final/
-bassstflics/
+/Bassstirace-final/
+/Bassstifight-final/
+/bassstflics/
