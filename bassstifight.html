@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASSSTIVAL CLASH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- UI Overlays -->
+        <div id="ui-container">
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="screen active">
+                <h1 class="glitch" data-text="CHARGEMENT">CHARGEMENT</h1>
+                <p class="subtitle">PRÉPARATION DE LA TEUF...</p>
+                <div class="loader-spinner"></div>
+            </div>
+
+            <!-- Main Title Screen -->
+            <div id="main-menu" class="screen">
+                <h1 class="glitch-text" data-text="BASSSTIVAL CLASH">BASSSTIVAL CLASH</h1>
+                <p class="subtitle neon-text">CLASH D'ANTHOLOGIE 3D</p>
+                <div class="menu-modes mt-4">
+                    <button id="mode-solo-btn" class="btn-primary">1 JOUEUR (vs CPU)</button>
+                    <button id="mode-versus-btn" class="btn-secondary ml-4">2 JOUEURS (LOCAL VS)</button>
+                    <button id="back-to-launcher-btn" class="btn-secondary ml-4" style="border-color: #ff0055; color: #ff0055; text-shadow: 0 0 5px #ff0055; box-shadow: 0 0 10px rgba(255, 0, 85, 0.1);">RETOUR</button>
+                </div>
+            </div>
+
+            <!-- Character Selection -->
+            <div id="char-select" class="screen">
+                <div class="selection-layout">
+                    <div class="preview-side left" id="p1-preview-container">
+                        <div class="player-label">JOUEUR 1</div>
+                        <div class="char-name" id="p1-char-name">???</div>
+                    </div>
+
+                    <div class="selection-center">
+                        <h2>CHOISIS TON PERSO</h2>
+                        <div class="selection-grid">
+                            <div class="char-card" data-char="arno">
+                                <div class="char-icon">A</div>
+                            </div>
+                            <div class="char-card" data-char="bast">
+                                <div class="char-icon">B</div>
+                            </div>
+                            <div class="char-card" data-char="jok">
+                                <div class="char-icon">J</div>
+                            </div>
+                            <div class="char-card" data-char="mimo">
+                                <div class="char-icon">M</div>
+                            </div>
+                            <div class="char-card" data-char="piou">
+                                <div class="char-icon">P</div>
+                            </div>
+                            <div class="char-card" data-char="rocky">
+                                <div class="char-icon">R</div>
+                            </div>
+                            <div class="char-card" data-char="tho">
+                                <div class="char-icon">T</div>
+                            </div>
+                            <div class="char-card" data-char="tutur">
+                                <div class="char-icon">U</div>
+                            </div>
+                            <div class="char-card" data-char="anne so">
+                                <div class="char-icon">AS</div>
+                            </div>
+                            <div class="char-card" data-char="camille">
+                                <div class="char-icon">C</div>
+                            </div>
+                            <div class="char-card" data-char="fx">
+                                <div class="char-icon">F</div>
+                            </div>
+                            <div class="char-card" data-char="bru">
+                                <div class="char-icon">BR</div>
+                            </div>
+                            <div class="char-card" data-char="yona">
+                                <div class="char-icon">Y</div>
+                            </div>
+                            <div class="char-card" data-char="toons">
+                                <div class="char-icon">TO</div>
+                            </div>
+                        </div>
+                        <div class="selection-status">
+                            <div id="p1-status" class="status-box">J1 : EN ATTENTE</div>
+                            <div id="p2-status" class="status-box">J2 : EN ATTENTE</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-side right" id="p2-preview-container">
+                        <div class="player-label">JOUEUR 2</div>
+                        <div class="char-name" id="p2-char-name">???</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage Selection -->
+            <div id="stage-select" class="screen">
+                <h2>CHOISIS LE DÉCOR</h2>
+                <div class="stage-grid">
+                    <div class="stage-card selected" data-stage="jour">
+                        <img src="/bg jour.jpg" alt="Jour" class="stage-img">
+                        <div class="stage-name">TEUF DE JOUR</div>
+                    </div>
+                    <div class="stage-card" data-stage="nuit">
+                        <img src="/bg nuit.jpeg" alt="Nuit" class="stage-img">
+                        <div class="stage-name">TEUF DE NUIT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Battle HUD -->
+            <div id="battle-hud" class="screen">
+                <div id="round-announcement" class="announcement-text hidden">ROUND 1</div>
+                <div class="hud-top">
+                    <div class="health-bar-container left">
+                        <div class="player-hud-header">
+                            <div class="player-portrait" id="p1-portrait">J1</div>
+                            <div class="player-hud-meta">
+                                <div class="player-info-row">
+                                    <div class="player-name" id="p1-hud-name">J1: BAST</div>
+                                    <div class="round-dots" id="p1-rounds">
+                                        <div class="dot"></div>
+                                        <div class="dot"></div>
+                                    </div>
+                                </div>
+                                <div class="bar-bg">
+                                    <div id="p1-health-red" class="bar-fill-red"></div>
+                                    <div id="p1-health" class="bar-fill"></div>
+                                </div>
+                                <div class="transe-bar-container">
+                                    <div id="p1-transe" class="transe-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer" id="battle-timer">60</div>
+                    <div class="health-bar-container right">
+                        <div class="player-hud-header">
+                            <div class="player-portrait" id="p2-portrait">J2</div>
+                            <div class="player-hud-meta">
+                                <div class="player-info-row">
+                                    <div class="round-dots" id="p2-rounds">
+                                        <div class="dot"></div>
+                                        <div class="dot"></div>
+                                    </div>
+                                    <div class="player-name" id="p2-hud-name">J2: TUTUR</div>
+                                </div>
+                                <div class="bar-bg">
+                                    <div id="p2-health-red" class="bar-fill-red"></div>
+                                    <div id="p2-health" class="bar-fill"></div>
+                                </div>
+                                <div class="transe-bar-container">
+                                    <div id="p2-transe" class="transe-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="p1-combo-container" class="combo-container left-combo hidden">
+                    <span id="p1-combo-count" class="combo-count">0</span>
+                    <span class="combo-text">HITS</span>
+                </div>
+                <div id="p2-combo-container" class="combo-container right-combo hidden">
+                    <span id="p2-combo-count" class="combo-count">0</span>
+                    <span class="combo-text">HITS</span>
+                </div>
+            </div>
+
+            <!-- Game Over -->
+            <div id="game-over" class="screen">
+                <h2 id="winner-text" class="glitch-text final-winner" data-text="JOUEUR 1 REMPORTE LE MATCH">JOUEUR 1
+                    REMPORTE LE MATCH</h2>
+                <p class="subtitle mt-2">NOUVEAU MAÎTRE DU BASSSTIVAL</p>
+                <button id="restart-btn" class="btn-primary mt-4">REJOUER</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/bassstifight/main.js"></script>
+</body>
+
+</html>

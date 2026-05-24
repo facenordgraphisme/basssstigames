@@ -1,0 +1,15 @@
+# Dépendances et builds
+node_modules/
+dist/
+.git/
+.vercel/
+
+# Sous-projets de dev redondants
+Bassstirace-final/
+Bassstifight-final/
+bassstflics/
+
+# Éventuels fichiers logs ou systèmes
+*.log
+.DS_Store
+Thumbs.db

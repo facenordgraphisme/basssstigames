@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Voyage Psychédélique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Conteneur 3D -->
+    <canvas id="game-canvas"></canvas>
+
+    <div class="bg-char-name" id="selected-char-name">TUTUR</div>
+
+    <!-- UI -->
+    <div id="ui-container">
+      
+      <!-- Écran de Chargement -->
+      <div id="loading-screen" class="screen">
+        <h1>CHARGEMENT...</h1>
+        <p>Veuillez patienter pendant le chargement des modèles 3D.</p>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Écran Sélection -->
+      <div id="selection-screen" class="hidden">
+        <button id="back-to-launcher-btn" style="position: absolute; top: 25px; left: 25px; background: rgba(0,0,0,0.6); color: #ff0055; border: 2px solid #ff0055; padding: 10px 25px; font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; border-radius: 5px; z-index: 1000; box-shadow: 0 0 10px rgba(255, 0, 85, 0.3); text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#ff0055'; this.style.color='#fff'; this.style.boxShadow='0 0 20px #ff0055';" onmouseout="this.style.background='rgba(0,0,0,0.6)'; this.style.color='#ff0055'; this.style.boxShadow='0 0 10px rgba(255, 0, 85, 0.3)';">RETOUR</button>
+        <h1 class="main-title">Le Voyage Psychédélique</h1>
+        
+
+        <div class="portrait-grid">
+          <div class="portrait-card selected" data-char="toons">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">TOONS</div>
+          </div>
+          <div class="portrait-card" data-char="tutur">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">TUTUR</div>
+          </div>
+          <div class="portrait-card" data-char="bru">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">BRU</div>
+          </div>
+          <div class="portrait-card" data-char="bast">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">BAST</div>
+          </div>
+          <div class="portrait-card" data-char="piou">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">PIOU</div>
+          </div>
+          <div class="portrait-card" data-char="mimo">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">MIMO</div>
+          </div>
+          <div class="portrait-card" data-char="rocky">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">ROCKY</div>
+          </div>
+          <div class="portrait-card" data-char="tho">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">THO</div>
+          </div>
+          <div class="portrait-card" data-char="arno">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">ARNO</div>
+          </div>
+          <div class="portrait-card" data-char="jok">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">JOK</div>
+          </div>
+          <div class="portrait-card" data-char="camille">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">CAMILLE</div>
+          </div>
+          <div class="portrait-card" data-char="anne so">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">ANNE SO</div>
+          </div>
+          <div class="portrait-card" data-char="fx">
+            <div class="portrait-3d-container"></div>
+            <div class="portrait-label">FX</div>
+          </div>
+        </div>
+
+        <!-- Panneau de High Scores Arcade à l'ancienne -->
+        <div id="arcade-leaderboard" class="leaderboard-panel">
+          <h2>⚡ ARCADE TOP 10 ⚡</h2>
+          <ol id="leaderboard-list">
+            <li><span>1. AAA</span><span class="leaderboard-score">9999m</span></li>
+          </ol>
+        </div>
+
+        <p class="subtitle">Flèches GAUCHE / DROITE pour choisir • ENTRÉE pour valider</p>
+      </div>
+
+      <!-- Transition de zone (cinématique) -->
+      <div id="level-transition" class="hidden">
+        <div id="level-transition-text"></div>
+      </div>
+
+      <!-- Popups de score flottants -->
+      <div id="score-popup-container"></div>
+
+      <!-- HUD en jeu -->
+      <div id="hud" class="hidden">
+        <div class="score-container">
+          DISTANCE: <span id="distance">0</span>m
+        </div>
+        <div class="transe-container">
+          <div id="transe-label">TRANSE</div>
+          <div class="transe-bar-bg">
+            <div id="transe-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Écran Intro (Visual Novel) -->
+      <div id="intro-screen" class="hidden">
+        <div id="intro-bg-flash" class="hidden"></div>
+        <div id="intro-artwork-container">
+          <img id="intro-artwork" src="" class="hidden" />
+          <img id="intro-portrait" src="/festivalier.png" class="hidden" />
+        </div>
+        <div id="intro-dialogue-container" class="hidden">
+          <div id="intro-speaker"></div>
+          <div id="intro-text"></div>
+        </div>
+        <div id="intro-final-text" class="hidden">
+           <h1>⚡ SYNCHRONISE TA TRANSE ! ⚡</h1>
+           <p>[ APPUIE POUR LANCER LE VOYAGE ]</p>
+        </div>
+      </div>
+
+      <!-- Écran Game Over -->
+      <div id="gameover-screen" class="screen hidden">
+        <h2>BAD TRIP !</h2>
+        <div id="gameover-medal" class="gameover-medal"></div>
+        <p>Distance parcourue: <span id="final-score">0</span>m</p>
+        <p>Meilleur Score: <span id="high-score">0</span>m</p>
+        <button id="retry-btn">REJOUER</button>
+      </div>
+
+      <!-- Écran Clavier Visuel pour High Score -->
+      <div id="virtual-keyboard-screen" class="screen hidden">
+        <h2 class="neon-pulse">⚡ TOP 10 ARCADE ! ⚡</h2>
+        <p class="score-announcement">Distance : <span id="kb-score-val">0</span>m</p>
+        
+        <div class="name-entry-container">
+          <span class="name-letter active-letter" id="letter-0">_</span>
+          <span class="name-letter" id="letter-1">_</span>
+          <span class="name-letter" id="letter-2">_</span>
+        </div>
+
+        <div class="keyboard-grid" id="kb-grid-container">
+          <div class="kb-key selected" data-key="A">A</div>
+          <div class="kb-key" data-key="B">B</div>
+          <div class="kb-key" data-key="C">C</div>
+          <div class="kb-key" data-key="D">D</div>
+          <div class="kb-key" data-key="E">E</div>
+          <div class="kb-key" data-key="F">F</div>
+          <div class="kb-key" data-key="G">G</div>
+          <div class="kb-key" data-key="H">H</div>
+          <div class="kb-key" data-key="I">I</div>
+          <div class="kb-key" data-key="J">J</div>
+          <div class="kb-key" data-key="K">K</div>
+          <div class="kb-key" data-key="L">L</div>
+          <div class="kb-key" data-key="M">M</div>
+          <div class="kb-key" data-key="N">N</div>
+          <div class="kb-key" data-key="O">O</div>
+          <div class="kb-key" data-key="P">P</div>
+          <div class="kb-key" data-key="Q">Q</div>
+          <div class="kb-key" data-key="R">R</div>
+          <div class="kb-key" data-key="S">S</div>
+          <div class="kb-key" data-key="T">T</div>
+          <div class="kb-key" data-key="U">U</div>
+          <div class="kb-key" data-key="V">V</div>
+          <div class="kb-key" data-key="W">W</div>
+          <div class="kb-key" data-key="X">X</div>
+          <div class="kb-key" data-key="Y">Y</div>
+          <div class="kb-key" data-key="Z">Z</div>
+          <div class="kb-key action-key delete-key" data-key="DEL">EFF.</div>
+          <div class="kb-key action-key submit-key" data-key="END">OK</div>
+        </div>
+        
+        <p class="kb-hint">Manette/Clavier : Direction pour naviguer • A / Entrée pour valider • B / Effacer pour corriger</p>
+      </div>
+
+    </div>
+
+    <script type="module" src="/src/bassstirace/main.js"></script>
+  </body>
+</html>

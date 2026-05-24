@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bassstflics</title>
+    <link rel="stylesheet" href="/src/bassstflics/style.css">
+  </head>
+  <body>
+    <!-- CRT Screen Scanline Effect -->
+    <div id="crt-overlay"></div>
+
+    <div id="ui-layer">
+      <!-- Red Vignette for damage -->
+      <div id="vignette"></div>
+
+      <!-- Combo HUD Capsule -->
+      <div id="hud-combo" style="display: none;">
+        <span class="combo-number">x0</span>
+        <span class="combo-label">COMBO</span>
+      </div>
+
+      <!-- Fever Overlay & Text Banner -->
+      <div id="fever-overlay"></div>
+      <div id="fever-hud" style="display: none;">
+        <div class="fever-text" data-text="FEVER RAVE !">FEVER RAVE !</div>
+        <div class="fever-timer-bar-container">
+          <div id="fever-timer-bar"></div>
+        </div>
+      </div>
+
+      <div id="hud" style="display: none;">
+        <div class="hud-top">
+          <div class="hud-card">
+            <span class="label">VAGUE</span>
+            <span id="wave-count" class="value glow-cyan">1</span>
+          </div>
+          <div class="hud-card" id="enemies-remaining-card">
+            <span class="label">ENNEMIS</span>
+            <span id="enemies-remaining" class="value glow-pink">0</span>
+          </div>
+          <div class="hud-card sono-card">
+            <div class="sono-header">
+              <span class="label">SONO HP</span>
+              <div class="sound-wave-visualizer" id="spectrum-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+              </div>
+            </div>
+            <div class="progress-container">
+              <div id="hp-sono-bar" class="progress-bar"></div>
+            </div>
+            <span id="hp-sono" class="value glow-cyan">500</span>
+          </div>
+        </div>
+        
+        <div class="hud-bottom">
+          <!-- Player 1 HUD -->
+          <div id="hud-p1" class="player-hud-column">
+            <div class="hud-card player-card">
+              <span class="label">J1 HP (WASD)</span>
+              <div class="progress-container">
+                <div id="hp-player-bar" class="progress-bar"></div>
+              </div>
+              <span id="hp-player" class="value glow-pink">100</span>
+            </div>
+            <div class="hud-card ammo-card">
+              <span class="label">BASSES J1 (SPACE/F)</span>
+              <div id="ammo-container" class="ammo-dots">
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+              </div>
+            </div>
+            <div class="hud-card ultimate-card">
+              <span class="label">ULTIME J1 (E)</span>
+              <div class="progress-container">
+                <div id="ultimate-bar" class="progress-bar ultimate-bar-fill" style="width: 0%;"></div>
+              </div>
+              <span id="ultimate-value" class="value glow-violet">0%</span>
+            </div>
+          </div>
+
+          <!-- Player 2 HUD -->
+          <div id="hud-p2" class="player-hud-column" style="display: none;">
+            <div class="hud-card player-card">
+              <span class="label">J2 HP (FLÈCHES)</span>
+              <div class="progress-container">
+                <div id="hp-player2-bar" class="progress-bar"></div>
+              </div>
+              <span id="hp-player2" class="value glow-pink glow-cyan">100</span>
+            </div>
+            <div class="hud-card ammo-card">
+              <span class="label">BASSES J2 (SHIFT/CTRL)</span>
+              <div id="ammo-container-p2" class="ammo-dots">
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+                <div class="ammo-dot active"></div>
+              </div>
+            </div>
+            <div class="hud-card ultimate-card">
+              <span class="label">ULTIME J2 (ENTER)</span>
+              <div class="progress-container">
+                <div id="ultimate2-bar" class="progress-bar ultimate-bar-fill" style="width: 0%;"></div>
+              </div>
+              <span id="ultimate2-value" class="value glow-violet">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu">
+        <div class="menu-header">
+          <h1 class="glitch-title" data-text="BASSSTFLICS">BASSSTFLICS</h1>
+          <p class="subtitle">PROTÉGEZ LE MUR DE SON !</p>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="game-mode-selection">
+          <button id="btn-mode-solo" class="mode-btn active">SOLO RAVE</button>
+          <button id="btn-mode-coop" class="mode-btn">CO-OP DUO</button>
+        </div>
+        
+        <div class="menu-content">
+          <div class="char-selection">
+            <h3>CHOISIR LE PERSO</h3>
+            <div id="character-grid"></div>
+          </div>
+          
+          <div class="char-details-panel" id="char-details">
+            <div class="panel-placeholder" id="char-placeholder">
+              <div class="pulse-icon">🔊</div>
+              <p>Sélectionnez un fêtard dans la grille pour afficher ses statistiques de rave...</p>
+            </div>
+            <div class="panel-actual-content" id="char-actual-content" style="display: none;">
+              <h2 id="char-name">Perso Name</h2>
+              
+              <!-- 3D Studio Live Preview Box -->
+              <div id="char-preview-container">
+                <canvas id="char-preview-canvas"></canvas>
+              </div>
+
+              <div class="special-dance-container">
+                <span class="dance-label">DANSE :</span>
+                <span id="char-dance" class="dance-value">Spin</span>
+              </div>
+              
+              <div class="char-stats">
+                <div class="stat-row">
+                  <span class="stat-label">FORCE</span>
+                  <div class="stat-bar-container">
+                    <div id="stat-force" class="stat-bar force-bar" style="width: 70%"></div>
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">VITESSE</span>
+                  <div class="stat-bar-container">
+                    <div id="stat-speed" class="stat-bar speed-bar" style="width: 50%"></div>
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">STYLE</span>
+                  <div class="stat-bar-container">
+                    <div id="stat-style" class="stat-bar style-bar" style="width: 90%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <div class="keyboard-guide">
+            <div class="key-group">
+              <span class="key-cap">Z Q S D</span> / <span class="key-cap">W A S D</span>
+              <span class="key-label">SE DÉPLACER</span>
+            </div>
+            <div class="key-group">
+              <span class="key-cap">ESPACE</span>
+              <span class="key-label">KICK IMPRESSIONNANT</span>
+            </div>
+            <div class="key-group">
+              <span class="key-cap">F</span>
+              <span class="key-label">TIR D'ÉNERGIE BASS</span>
+            </div>
+          </div>
+          
+          <button id="btn-play" disabled>LANCER LA RAVE</button>
+          <button id="back-to-launcher-btn" class="mode-btn" style="margin-top: 15px; width: 100%; border-color: #ff0055; color: #ff0055; text-shadow: 0 0 5px #ff0055; box-shadow: 0 0 10px rgba(255, 0, 85, 0.1); font-weight: 800; letter-spacing: 2px; height: 50px; border-radius: 50px; background: rgba(0,0,0,0.4); cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#ff0055'; this.style.color='#fff';" onmouseout="this.style.background='rgba(0,0,0,0.4)'; this.style.color='#ff0055';">RETOUR AU MENU PRINCIPAL</button>
+        </div>
+      </div>
+
+      <div id="game-over" style="display: none;">
+        <h2 class="glitch-red" data-text="GAME OVER">GAME OVER</h2>
+        <p>Le mur de son s'est éteint...</p>
+        <button id="btn-restart">REBOOSTER LE SON</button>
+        <button id="btn-gameover-back" style="margin-top: 15px; width: 100%; border: 2px solid #ff0055; color: #ff0055; text-shadow: 0 0 5px #ff0055; box-shadow: 0 0 10px rgba(255, 0, 85, 0.1); font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 800; letter-spacing: 2px; height: 50px; border-radius: 50px; background: rgba(0,0,0,0.4); cursor: pointer; transition: all 0.3s; text-transform: uppercase;" onmouseover="this.style.background='#ff0055'; this.style.color='#fff';" onmouseout="this.style.background='rgba(0,0,0,0.4)'; this.style.color='#ff0055';">RETOUR AU MENU PRINCIPAL</button>
+      </div>
+
+      <div id="loading-screen" style="display: none;">
+        <div class="loader-content">
+          <div class="pulse-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+          </div>
+          <p id="loading-quote">"Branchement des caissons de basse..."</p>
+          <div class="loading-bar-container">
+            <div id="loading-progress"></div>
+          </div>
+          <p id="loading-text" class="value glow-cyan">0%</p>
+        </div>
+      </div>
+
+      <!-- Arcade Float Text Container -->
+      <div id="arcade-text-container"></div>
+
+      <!-- Sound System Under Attack Banner -->
+      <div id="sono-alert" class="sono-alert-banner" style="display: none;">
+        <div class="sono-alert-text">⚠️ ALERTE : MUR DE SON ATTAQUÉ ! ⚠️</div>
+      </div>
+
+      <!-- Boss Alert Banner -->
+      <div id="boss-alert" class="boss-alert-banner" style="display: none;">
+        <div class="boss-glitch-text" data-text="ALERT : L'ARRIVÉE DU COMMISSAIRE !">ALERT : L'ARRIVÉE DU COMMISSAIRE !</div>
+      </div>
+    </div>
+    <div id="canvas-container"></div>
+
+    <!-- Audio preloaded dynamically via Web Audio API in main.js -->
+
+
+
+    <script type="module" src="/src/bassstflics/main.js"></script>
+  </body>
+</html>
